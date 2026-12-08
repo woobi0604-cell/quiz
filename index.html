@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기출문제 풀기</title>
+<style>
+  body { font-family: -apple-system, sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+  .q { border: 1px solid #ccc; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  input, button { font-size: 17px; padding: 10px 14px; border-radius: 8px; border: 1px solid #aaa; }
+  .ok { color: #137333; } .no { color: #c5221f; }
+</style>
+</head>
+<body>
+<h1>기출문제 풀기</h1>
+<div id="list"></div>
+
+<script>
+// 여기에 문제(q)와 정답(a)을 넣으세요. 아래는 예시 문제입니다.
+const questions = [
+  { q: "대한민국의 수도는?", a: "서울" },
+  { q: "7 × 8 = ?", a: "56" },
+  { q: "물의 화학식은?", a: "H2O" }
+];
+
+const normalize = s => s.replace(/\s/g, "").toLowerCase();
+const load = key => { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } };
+const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
+
+questions.forEach((item, i) => {
+  const box = document.createElement("div");
+  box.className = "q";
+
+  const title = document.createElement("p");
+  title.textContent = (i + 1) + ". " + item.q;
+
+  const input = document.createElement("input");
+  input.placeholder = "답 입력";
+  input.value = load("answer" + i);
+  input.addEventListener("input", () => save("answer" + i, input.value));
+
+  const button = document.createElement("button");
+  button.textContent = "정답 확인";
+
+  const result = document.createElement("p");
+  button.addEventListener("click", () => {
+    const correct = normalize(input.value) === normalize(item.a);
+    result.className = correct ? "ok" : "no";
+    result.textContent = correct ? "정답입니다!" : "오답입니다. 정답: " + item.a;
+  });
+
+  box.append(title, input, " ", button, result);
+  document.getElementById("list").append(box);
+});
+</script>
+</body>
+</html>
